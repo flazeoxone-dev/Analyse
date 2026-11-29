@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZeoxOne Shop — Tableau de bord de préparation</title>
+<style>
+:root{--bg:#0c1017;--panel:#151c27;--panel2:#1b2533;--text:#edf2f8;--muted:#9ba9ba;--line:#2a3748;--accent:#70a7ff;--good:#72c69a;--warn:#f1c36b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:34px max(20px,calc((100% - 1120px)/2));background:linear-gradient(130deg,#101b2c,#121722 65%,#172235);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 6px}header p{color:var(--muted);max-width:760px;margin:0}
+main{max-width:1120px;margin:24px auto;padding:0 18px 60px}.notice{border:1px solid #6b542b;background:#292316;color:#f7dfad;padding:14px 16px;border-radius:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}
+.card.wide{grid-column:1/-1}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 8px}p,li{color:#d5deea}small,.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0e1520;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}
+button{background:var(--accent);color:#08111e;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:10px;padding:12px}.stat strong{font-size:22px;display:block}
+.progress{height:9px;background:#293545;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}.task input{width:auto;margin-top:5px}.task span{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#23344b;color:#b9d5ff;font-size:12px}
+a{color:var(--accent)}.foot{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.row{grid-template-columns:1fr}header{padding:26px 18px}}
+</style></head>
+<body>
+<header><h1>ZeoxOne Shop</h1><p>Tableau de bord de préparation — stratégie, SEO, fournisseurs, marge et feuille de route. Les données saisies sont enregistrées localement dans ce navigateur.</p></header>
+<main>
+<div class="notice"><b>Phase actuelle : préparation à 0 €.</b> Ne pas accepter de commandes, encaisser de paiements ou signer des engagements commerciaux avant validation du cadre juridique, de l'éligibilité des comptes et des obligations produit.</div>
+<div class="grid">
+<section class="card">
+<h2>Vue d'ensemble</h2>
+<div class="row">
+<div class="stat"><small>Budget actuel</small><strong>0 €</strong></div>
+<div class="stat"><small>Catalogue cible</small><strong>15–20</strong></div>
+<div class="stat"><small>Gaming</small><strong>40 %</strong></div>
+<div class="stat"><small>SEO</small><strong>Priorité 1</strong></div>
+</div>
+<p class="muted">Positionnement : boutique accessible liée à ZeoxOne, avec affiliation et dropshipping sélectionné, France et UE.</p>
+</section>
+<section class="card">
+<h2>Progression des tâches</h2><div class="progress"><span id="progressBar"></span></div><p id="progressText" class="muted">0 tâche terminée</p><button class="secondary" id="resetTasks">Réinitialiser les tâches</button>
+</section>
+<section class="card wide">
+<h2>Checklist de préparation</h2><div id="tasks"></div>
+</section>
+<section class="card">
+<h2>Calculateur de marge contributive</h2>
+<label>Prix de vente HT (€)</label><input id="price" type="number" min="0" step=".01" value="40">
+<label>Coût produit HT (€)</label><input id="cost" type="number" min="0" step=".01" value="18">
+<label>Expédition (€)</label><input id="ship" type="number" min="0" step=".01" value="4">
+<label>Paiement et coûts variables (€)</label><input id="fees" type="number" min="0" step=".01" value="2">
+<label>Provision retours / SAV (€)</label><input id="returns" type="number" min="0" step=".01" value="2">
+<div class="row"><div class="stat"><small>Contribution</small><strong id="contribution">14,00 €</strong></div><div class="stat"><small>Taux contributif</small><strong id="margin">35,0 %</strong></div></div>
+<p id="marginStatus" class="muted">Objectif interne : au moins 30 % après coûts variables.</p>
+</section>
+<section class="card">
+<h2>Fiche d'évaluation fournisseur</h2>
+<label>Fournisseur / plateforme</label><input id="supplierName" placeholder="Nom du fournisseur">
+<div class="row"><div><label>Qualité / sécurité (0–20)</label><input id="safety" type="number" min="0" max="20" value="0"></div><div><label>Livraison / retours (0–15)</label><input id="delivery" type="number" min="0" max="15" value="0"></div><div><label>Fiabilité (0–15)</label><input id="reliability" type="number" min="0" max="15" value="0"></div><div><label>Marge (0–20)</label><input id="profit" type="number" min="0" max="20" value="0"></div><div><label>Demande (0–20)</label><input id="demand" type="number" min="0" max="20" value="0"></div><div><label>Différenciation (0–10)</label><input id="difference" type="number" min="0" max="10" value="0"></div></div>
+<button id="scoreBtn">Calculer la note</button><p id="scoreResult" class="muted">Seuil indicatif : 75/100, sans défaut bloquant de conformité.</p>
+</section>
+<section class="card wide">
+<h2>Comparatif des pistes de fournisseurs</h2>
+<table><thead><tr><th>Piste</th><th>Information publique repérée</th><th>Décision actuelle</th></tr></thead><tbody>
+<tr><td>Webdrop</td><td>Starter affiché à 45 € HT/mois ; formules supérieures également payantes.</td><td><span class="pill">À écarter à 0 €</span></td></tr>
+<tr><td>Printful</td><td>Centres européens ; standard Europe annoncé à 5–20 jours ouvrés après traitement.</td><td>Pas pour une promesse générale de 3–7 jours.</td></tr>
+<tr><td>BigBuy</td><td>Piste à auditer ; frais, conditions et délais par référence non validés dans cette recherche.</td><td>Demander les preuves et tarifs écrits.</td></tr>
+<tr><td>CJdropshipping</td><td>Origine de stock et délai doivent être vérifiés pour chaque SKU.</td><td>Ne pas valider sur une simple mention « entrepôt UE ».</td></tr>
+</tbody></table>
+<p class="muted">Aucun fournisseur n'est certifié par ce tableau. Vérifier l'entité juridique, le stock réel par référence, les retours UE, la sécurité produit et les délais vers chaque pays.</p>
+</section>
+<section class="card wide">
+<h2>Feuille de route</h2>
+<div id="roadmap"></div>
+</section>
+<section class="card wide">
+<h2>SEO ZeoxOne — suivi éditorial</h2>
+<p class="muted">Ajoute tes pages prioritaires et leur état. Favorise les guides originaux, les liens internes utiles et les mises à jour régulières.</p>
+<div class="row"><div><label>Titre / sujet</label><input id="seoTitle" placeholder="Ex. Organiser un setup gaming"></div><div><label>État</label><select id="seoState"><option>À rechercher</option><option>À rédiger</option><option>À relire</option><option>Publié</option><option>À mettre à jour</option></select></div></div>
+<button id="addSeo">Ajouter au suivi SEO</button>
+<table><thead><tr><th>Sujet</th><th>État</th><th></th></tr></thead><tbody id="seoRows"></tbody></table>
+</section>
+<section class="card wide">
+<h2>Formules de contrôle avant publication</h2>
+<ul>
+<li>Affiliation : la page renvoie vers un marchand tiers ; ne pas présenter ZeoxOne comme vendeur.</li>
+<li>Vente directe : ZeoxOne Shop est vendeur vis-à-vis du client et doit pouvoir gérer livraison, retours, conformité et garantie.</li>
+<li>Google Merchant Listings : réservés aux pages où le client peut acheter auprès du site marchand ; ne pas utiliser ces données sur un simple lien affilié.</li>
+<li>Aucun faux test, avis ou score. Distinguer les informations fabricant, l'analyse documentaire et un véritable test physique.</li>
+<li>Le délai 3–7 jours doit être prouvé par SKU et destination, pas extrapolé depuis une promesse générale.</li>
+</ul>
+</section>
+<section class="card wide">
+<h2>Sources officielles et documentation</h2>
+<ul>
+<li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F31627" target="_blank" rel="noopener">Service-Public — âge et création d'entreprise</a></li>
+<li><a href="https://www.shopify.com/fr/legal/conditions" target="_blank" rel="noopener">Shopify — conditions de service</a></li>
+<li><a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/dropshipping-comment-respecter-la-reglementation" target="_blank" rel="noopener">DGCCRF — réglementation du dropshipping</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng/pdf" target="_blank" rel="noopener">Règlement UE 2023/988 — sécurité générale des produits</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener">Google — SEO Starter Guide</a></li>
+<li><a href="https://developers.google.com/search/docs/specialty/ecommerce" target="_blank" rel="noopener">Google — SEO e-commerce</a></li>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing" target="_blank" rel="noopener">Google — données structurées Merchant Listing</a></li>
+<li><a href="https://webdrop.fr/tarifs-dropshipping-webdrop/" target="_blank" rel="noopener">Webdrop — tarifs publics</a></li>
+<li><a href="https://help.printful.com/hc/en-us/articles/50265078577041-What-shipping-options-are-available" target="_blank" rel="noopener">Printful — options d'expédition</a></li>
+<li><a href="https://success.awin.com/s/article/What-are-the-requirements-for-joining-the-Awin-network?language=en_US" target="_blank" rel="noopener">Awin — critères d'inscription éditeur</a></li>
+</ul>
+</section>
+</div>
+<p class="foot">Tableau autonome : aucune connexion à Shopify, aucun accès Internet requis pour son fonctionnement, aucune donnée transmise. Les éléments saisis sont conservés dans le stockage local de ce navigateur. Export ou synchronisation cloud non inclus.</p>
+</main>
+<script>
+const taskList=[
+"Vérifier le cadre juridique et la capacité à exercer le commerce",
+"Vérifier les conditions d'âge et de titulaire Shopify / affiliation",
+"Auditer les pages, articles et performances SEO de ZeoxOne",
+"Créer une carte des catégories et du maillage interne",
+"Identifier 20 produits candidats sans engagement financier",
+"Construire un tableau comparatif des fournisseurs",
+"Obtenir les informations de conformité et de traçabilité des produits",
+"Vérifier stock réel, expédition et retours pour chaque SKU",
+"Calculer les marges contributives avec coûts variables complets",
+"Préparer les pages légales et les procédures SAV",
+"Construire et tester les pages de la boutique",
+"Vérifier Search Console, sitemap, indexation et données structurées"
+];
+const roadmap=[
+["Phase 1 — maintenant","Préparation gratuite : SEO, contenu, sourcing documentaire et grille de validation."],
+["Phase 2 — avant toute vente","Validation juridique, titulaire légal, comptes et conditions des plateformes."],
+["Phase 3 — pilote","Après validation : comparer 3 à 5 produits, vérifier les délais et contrôler la qualité."],
+["Phase 4 — pré-lancement","Pages légales, fiches, prix, retours, SAV, tests mobile et mesure."],
+["Phase 5 — lancement progressif","Démarrer petit, suivre marge réelle et satisfaction avant d'élargir."]
+];
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem("zxs_tasks")||"{}");
+function renderTasks(){ $("tasks").innerHTML="";taskList.forEach((t,i)=>{let d=document.createElement("label");d.className="task";let c=document.createElement("input");c.type="checkbox";c.checked=!!tasks[i];c.onchange=()=>{tasks[i]=c.checked;saveTasks()};let s=document.createElement("span");s.textContent=t;d.append(c,s);$("tasks").append(d)});updateProgress()}
+function saveTasks(){localStorage.setItem("zxs_tasks",JSON.stringify(tasks));renderTasks()}
+function updateProgress(){let n=Object.values(tasks).filter(Boolean).length;$("progressBar").style.width=(n/taskList.length*100)+"%";$("progressText").textContent=`${n} tâche(s) terminée(s) sur ${taskList.length}`}
+$("resetTasks").onclick=()=>{if(confirm("Réinitialiser toutes les tâches ?")){tasks={};saveTasks()}};renderTasks();
+function calc(){let p=+$("price").value,c=+$("cost").value,s=+$("ship").value,f=+$("fees").value,r=+$("returns").value;let m=p-c-s-f-r,rate=p>0?m/p*100:0;$("contribution").textContent=m.toFixed(2)+" €";$("margin").textContent=rate.toFixed(1)+" %";$("marginStatus").textContent=rate>=30?"Objectif indicatif atteint avant charges fixes et impôts.":"Sous l'objectif de 30 % : revoir prix, coûts ou produit."}
+["price","cost","ship","fees","returns"].forEach(id=>$(id).addEventListener("input",calc));calc();
+$("scoreBtn").onclick=()=>{let n=["safety","delivery","reliability","profit","demand","difference"].reduce((a,id)=>a+Math.max(0,Math.min(+$ (id).max||100,+$(id).value||0)),0);$("scoreResult").textContent=`${$("supplierName").value||"Fournisseur"} : ${n}/100. Seuil interne : 75/100, sans défaut bloquant de sécurité ou conformité.`};
+$("roadmap").innerHTML=roadmap.map(x=>`<div class="task"><span><b>${x[0]}</b><br><span class="muted">${x[1]}</span></span></div>`).join("");
+let seo=JSON.parse(localStorage.getItem("zxs_seo")||"[]");
+function renderSeo(){$("seoRows").innerHTML="";seo.forEach((x,i)=>{let tr=document.createElement("tr");let a=document.createElement("td");a.textContent=x.title;let b=document.createElement("td");b.textContent=x.state;let c=document.createElement("td");let btn=document.createElement("button");btn.className="secondary";btn.textContent="Supprimer";btn.onclick=()=>{seo.splice(i,1);saveSeo()};c.append(btn);tr.append(a,b,c);$("seoRows").append(tr)})}
+function saveSeo(){localStorage.setItem("zxs_seo",JSON.stringify(seo));renderSeo()}
+$("addSeo").onclick=()=>{let title=$("seoTitle").value.trim();if(!title)return;seo.push({title,state:$("seoState").value});$("seoTitle").value="";saveSeo()};renderSeo();
+</script></body></html>
